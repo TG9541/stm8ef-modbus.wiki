@@ -1,4 +1,17 @@
-# Installation
+## Installation
+
+The stm8ef-modbus repository uses a [Makefile](https://github.com/TG9541/stm8ef-modbus/blob/master/Makefile) to load a STM8 eForth release binary package. For executing the make targets a Posix environment (e.g. Linux, Windows10 WSL) is required (including a Python installation), but since the project uses Travis-CI for build and test automation the minimal development environment is a web browser. A containerized build chain is provided, which contains all tool dependencies except the STM8 flash utility [stm8flash](https://github.com/vdudouyt/stm8flash).
+
+A local installation can be done with the following steps:
+* clone the repository in a Linux environment
+* `make flash` to load the upstream dependencies
+* `make flash` to transfer the binary to the STM8 µC (default: STM8Sx03F3)
+* `make load` to transfer and compile the Forth code
+
+Alternatively it's possible to copy-and-paste the Intel-hex binary dump from a [Travis-CI log](https://travis-ci.org/TG9541/stm8ef-modbus) with stm8flash manually.
+
+Other make targets are:
+
 ```bash
     make clean
     make depend
