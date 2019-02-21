@@ -4,11 +4,23 @@ The stm8ef-modbus repository uses a [Makefile](https://github.com/TG9541/stm8ef-
 
 A local installation can be done with the following steps:
 * clone the repository in a Linux environment
-* `make flash` to load the upstream dependencies
+* `make depend` to load the upstream dependencies
 * `make flash` to transfer the binary to the STM8 µC (default: STM8Sx03F3)
 * `make load` to transfer and compile the Forth code
 
 Alternatively it's possible to copy-and-paste the Intel-hex binary dump from a [Travis-CI log](https://travis-ci.org/TG9541/stm8ef-modbus) with stm8flash manually.
+
+Please be aware that the following folder contain upstream code that shouldn't be changed:
+
+```
+├── docs
+├── lib
+├── mcu
+├── out
+└── tools
+```
+
+In order to update upstream dependencies, run `make clean`.
 
 Other make targets are:
 
@@ -19,3 +31,4 @@ Other make targets are:
     make flash
     make load
 ```
+
