@@ -5,10 +5,18 @@ The stm8ef-modbus repository uses a [Makefile](https://github.com/TG9541/stm8ef-
 A local installation can be done with the following steps:
 * clone the repository in a Linux environment
 * `make depend` to load the upstream dependencies
-* `make flash` to transfer the binary to the STM8 µC (default: STM8Sx03F3)
+* `make flash` to transfer the binary to a STM8Sx03F3 or STM8Sx03K3 µC
+  * see [getting started](https://github.com/TG9541/stm8ef/wiki/Breakout-Boards#getting-started)
+  * for other STM8S refer to [STM8 eForth](https://github.com/TG9541/stm8ef)
 * `make load` to transfer and compile the Forth code
+  * the serial Forth console interface is explained [here](https://github.com/TG9541/stm8ef/wiki/STM8S-Value-Line-Gadgets#other-target-boards)
 
-Alternatively it's possible to copy-and-paste the Intel-hex binary dump from a [Travis-CI log](https://travis-ci.org/TG9541/stm8ef-modbus) with stm8flash manually.
+Alternatively it's possible to copy-and-paste the Intel-hex binary dump from a [Travis-CI log](https://travis-ci.org/TG9541/stm8ef-modbus) with stm8flash manually or with a one-liner like this:
+
+```
+curl https://api.travis-ci.org/v3/job/496698490/log.txt | awk '/zip -r MINDEV-forth/ {ihx=1} ihx&&/^:[01]/' > travis.ihx
+```
+## Working with the code
 
 Please be aware that the following folder contain upstream code that shouldn't be changed:
 
@@ -31,4 +39,3 @@ Other make targets are:
     make flash
     make load
 ```
-
