@@ -14,7 +14,7 @@ A local installation can be done with the following steps:
 Alternatively it's possible to copy-and-paste the Intel-hex binary dump from a [Travis-CI log](https://travis-ci.org/TG9541/stm8ef-modbus) with stm8flash manually or with a one-liner like this:
 
 ```
-curl https://api.travis-ci.org/v3/job/496698490/log.txt | awk '/zip -r MINDEV-forth/ {ihx=1} ihx&&/^:[01]/' > travis.ihx
+curl https://api.travis-ci.org/v3/job/501229916/log.txt | awk '/zip -r SWIMCOM-forth/ {ihx=1} ihx&&/^:[01]/' > travis.ihx
 ```
 ## Working with the code
 
