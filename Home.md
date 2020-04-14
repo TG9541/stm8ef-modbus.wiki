@@ -17,9 +17,9 @@ FC | Description | Support
 **3** | **Read Holding Registers** | implemented (variables in RAM)
 **4** | **Read Input Registers** | implemented
 **5** | **Write Single Coil** | implemented
-6 | Write Single (Holding) Register | (write issue if needed)
+**6** | Write Single (Holding) Register | implemented
 **15** | **Write Multiple Coils** | implemented
-**16** | **Write Multiple Registers** | implemented
+16 | **Write Multiple Registers** | partial
 
 ## Architecture
 
