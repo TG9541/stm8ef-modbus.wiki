@@ -27,9 +27,9 @@ The architecture is "layered" and very simple:
 
 Layer|Source file|Description
 -|-|-
-5|main.fs|configuration and application layer
+5|`C0135/board.fs` or `main.fs`|configuration and application layer
 4|`MBSERVER`|MODBUS FC plug-ins
 3|`MBPROTO`|MODBUS protocol layer
 2|`UARTISR`|buffered UART communication
 1|`BUSCTRL`|bus access (i.e. RS485 direction control)
-0|STM8 eForth|lightweight interactive multi-tasking OS
+0|STM8 eForth|lightweight interactive multi-tasking OS with interpreter and compiler 
