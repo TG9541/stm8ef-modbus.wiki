@@ -1,5 +1,39 @@
 # C0135 Original Firmware Properties
 
+## General Observations
+
+### Instable behavior under certain conditions
+
+One device operated with the stock firmware replied with "random data" on any MODBUS node-ID used by the master when it was powered by a weak power supply. 
+
+Such a behavior isn't good news for anyone who operates a bus system that needs to be somewhat dependable as it will inevitably jam communication with all devices connected to the same bus.
+
+### MODBUS timing requirements violation
+
+As documented [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398), the original firmware tested violates the MODBUS timing requirement "minimum 3.5 RS485 char times from request to response": 
+![timing](https://user-images.githubusercontent.com/5466977/50725975-9a6fb980-1106-11e9-9fe5-037dfda24a91.png)
+
+The answer comes immediately, which will may result in RS485 bus collisions.
+
+### Generally unpredictable behavior
+
+* Using FC06 to write 0 to holding registers 0 sometimes in "values written correctly", sometimes in "Error: invalid data" and sometimes results in activation of relay 1. In this case using FC01 for reading coil 1 returns "1"!
+* Using FC06 to write 0 to holding registers 1 results in toggling between success and "Error: invalid data"
+* Unsupported FCs result in a time out, not in the Exception Code specified by MODBUS
+
+It's likely that the original firmware has more surprises to offer.
+
+### FC15 not supported
+
+Setting multiple coils with FC15 results in a time-out. There is a non standard way for switching on all relays (using FC05 to write 1 to coil 255) but there is no obvious way for switching them off.
+
+## Available Examples
+
+### Andrey Fedorov's demonstration
+
+@anklimov [provided a useful demonstration](http://www.bizkit.ru/en/2018/12/13/7222/) of the original C0136 MODBUS RTU relay board features using QModMaster.
+
+### Vendor Examples
 Different vendors provide the following description for the set-up of the board:
 
 ``` 
@@ -13,7 +47,8 @@ Steps:
 ```
 
 Since the device doesn't use the binary MODBUS protocol, the "send hex" and "Hexadecimal reception" are likely settings for the (unknown) software used for the following examples.  
- 
+
+The example continues with the following session log:
 ```
 Set the address is: 01
 00 06 40 00 00 01 5c 1b
