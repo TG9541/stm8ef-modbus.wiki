@@ -1,6 +1,6 @@
 # stm8ef-modbus
 
-The Wiki documents properties and application of a lightweight MODBUS implementation in [STM8 eForth](https://github.com/TG9541/stm8ef/wiki). A binary for the [C0135 4-Relay-Board](https://github.com/TG9541/stm8ef/wiki/Board-C0135) is provided. For using this firmware no knowledge of Forth is needed but since it provides powerful features it can be used to jump-start Forth programming!
+The Wiki documents properties and application of a lightweight MODBUS implementation in [STM8 eForth](https://github.com/TG9541/stm8ef/wiki). A [[binary|Upgrading the STM8S103 MODBUS RTU 4-Relay Board]] for the [C0135 4-Relay-Board](https://github.com/TG9541/stm8ef/wiki/Board-C0135) is provided. For using this firmware no knowledge of Forth is required. Instead it provides powerful features that can be used to jump-start Forth programming!
 
 The MODBUS implementation covers basic FCs and implements a subset of [MODBUS V1.1b](http://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b.pdf) that can be used to create simple MODBUS servers (e.g. 2-chip sensor nodes, I/O boards etc).
 
@@ -13,13 +13,13 @@ Using STM8 Forth for MODBUS has many advantages: while the implementation is ext
 FC | Description | Support
 -|-|-
 **1**| **Read Coils** | implemented
-**2** | **Read Discrete Inputs** | implemented (limit to "8bit aligned")
-**3** | **Read Holding Registers** | implemented (variables in RAM)
+**2** | **Read Discrete Inputs** | implemented
+**3** | **Read Holding Registers** | implemented
 **4** | **Read Input Registers** | implemented
 **5** | **Write Single Coil** | implemented
 **6** | **Write Single (Holding) Register** | implemented
 **15** | **Write Multiple Coils** | implemented
-16 | Write Multiple Registers | partial
+**16** | **Write Multiple Registers** | implemented
 
 ## Architecture
 
