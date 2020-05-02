@@ -10,7 +10,7 @@ Such a behavior isn't good news for anyone who operates a bus system that needs 
 
 ### MODBUS timing requirements violation
 
-As documented [here](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398), the original firmware tested violates the MODBUS timing requirement "minimum 3.5 RS485 char times from request to response": 
+As documented [in STM8 eForth issue #238](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398), the original firmware tested violates the MODBUS timing requirement "minimum 3.5 RS485 char times from request to response": 
 ![timing](https://user-images.githubusercontent.com/5466977/50725975-9a6fb980-1106-11e9-9fe5-037dfda24a91.png)
 
 The answer comes immediately, which will may result in RS485 bus collisions.
