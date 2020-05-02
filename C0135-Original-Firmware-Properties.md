@@ -8,13 +8,6 @@ One device operated with the stock firmware replied with "random data" on any MO
 
 Such a behavior isn't good news for anyone who operates a bus system that needs to be somewhat dependable as it will inevitably jam communication with all devices connected to the same bus.
 
-### MODBUS timing requirements violation
-
-As documented [in STM8 eForth issue #238](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398), the original firmware tested violates the MODBUS timing requirement "minimum 3.5 RS485 char times from request to response": 
-![timing](https://user-images.githubusercontent.com/5466977/50725975-9a6fb980-1106-11e9-9fe5-037dfda24a91.png)
-
-The answer comes immediately, which will may result in RS485 bus collisions.
-
 ### Generally unpredictable behavior
 
 * Using FC06 to write 0 to holding registers 0 sometimes in "values written correctly", sometimes in "Error: invalid data" and sometimes results in activation of relay 1. In this case using FC01 for reading coil 1 returns "1"!
@@ -22,6 +15,25 @@ The answer comes immediately, which will may result in RS485 bus collisions.
 * Unsupported FCs result in a time out, not in the Exception Code specified by MODBUS
 
 It's likely that the original firmware has more surprises to offer.
+
+### MODBUS timing requirements violation
+
+As documented [in STM8 eForth issue #238](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398), the original firmware tested violates the MODBUS timing requirement [minimum 3.5 RS485 char times from request to response](http://www.modbus.org/docs/Modbus_over_serial_line_V1_02.pdf): 
+![timing](https://user-images.githubusercontent.com/5466977/50725975-9a6fb980-1106-11e9-9fe5-037dfda24a91.png)
+
+The stock firmware blatantly violates the silent interval requirements specified in chapter 2.5.1.1 of the spec, namely 0.15ms instead of 3.6ms at 9600 baud.
+
+As the answer comes immediately it will result in a RS485 bus conflict when used with a standard-compliant MODBUS master: the relay module and the MODBUS master are in RS485 transmit mode at the same time and a part of the response from the relay module will be jammed. 
+
+Note that this significant timing violation won't be noticeable when testing with a PC and a 80ct "Black+Green RS485 USB" dongle like the one below:
+
+![Black+Green RS485 USB dongle](https://user-images.githubusercontent.com/5466977/80857581-8b920c00-8c53-11ea-9746-38b0264e5b03.png)
+
+These dongles use "TX = mark" for switching the RS485 direction and use a weak bias circuit instead of ever bringing the bus to "TX = space". This particular dongle uses a CH340G chip and a transistor as the inverter for "mark -> direction=transmit" / "space -> direction=receive". Other dongles use a 74HC04 inverter and a Prolific USB-RS232 (clone) but that doesn't change the fact that transmitting "TX=space" is only passive.
+
+The bottom line is that any dongle that uses an inverter for switching the RS485 direction on TX=mark can't be used for more than a quick check of a single MODBUS node on the workbench. It won't work reliably of you go anywhere near the normal RS485 node count (up to 35) or bus length (up to 1000m). A test done with this dongle also won't expose the MODBUS protocol bug in the relay board stock firmware. More in the [analysis of the Green+Black RS485 USB dongle](https://hackaday.io/project/167532-modbus-things-with-stm8-eforth/log/168474-finding-the-culprit).
+
+Note that a viable CH340E based dongle (a chip with a dedicated direction control output) is in the [RS485-CH340E project](https://github.com/TG9541/rs485-ch340e).
 
 ### FC15 not supported
 
