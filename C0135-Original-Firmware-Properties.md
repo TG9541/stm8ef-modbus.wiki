@@ -1,22 +1,22 @@
 # C0135 Original Firmware Properties
 
-## General Observations
+Here is why you may be looking for an alternative firmware for the C0135 MODBUS RTU relay board. 
 
-### Instable behavior under certain conditions
+## Instable behavior under certain conditions
 
-One device operated with the stock firmware replied with "random data" on any MODBUS node-ID used by the master when it was powered by a weak power supply. 
+One device running the stock firmware, while powered by a weak power supply, replied with "random data" on any MODBUS node-ID used by the master. 
 
-Such a behavior isn't good news for anyone who operates a bus system that needs to be somewhat dependable as it will inevitably jam communication with all devices connected to the same bus.
+Such a behavior isn't good news for anyone who operates a system that needs to be somewhat dependable: it will inevitably jam communication with all devices connected to the same bus.
 
-### Generally unpredictable behavior
+## Generally unpredictable behavior
 
-* Using FC06 to write 0 to holding registers 0 sometimes in "values written correctly", sometimes in "Error: invalid data" and sometimes results in activation of relay 1. In this case using FC01 for reading coil 1 returns "1"!
-* Using FC06 to write 0 to holding registers 1 results in toggling between success and "Error: invalid data"
-* Unsupported FCs result in a time out, not in the Exception Code specified by MODBUS
+* writing the value "0" to to holding registers 0 with FC06 sometimes results in "values written correctly" and sometimes in "Error: invalid data" and sometimes in the activation of relay 1. In this case using FC01 for reading coil 1 returns "1"!
+* writing the value "0" to to holding registers 1 results in toggling between success and "Error: invalid data"
+* using unsupported FCs results in a time out, not in the Exception Code specified by MODBUS
 
 It's likely that the original firmware has more surprises to offer.
 
-### MODBUS timing requirements violation
+## MODBUS timing requirements violation
 
 As documented [in STM8 eForth issue #238](https://github.com/TG9541/stm8ef/issues/238#issuecomment-451665398), the original firmware tested violates the MODBUS timing requirement [minimum 3.5 RS485 char times from request to response](http://www.modbus.org/docs/Modbus_over_serial_line_V1_02.pdf): 
 ![timing](https://user-images.githubusercontent.com/5466977/50725975-9a6fb980-1106-11e9-9fe5-037dfda24a91.png)
@@ -35,17 +35,17 @@ The bottom line is that any dongle that uses an inverter for switching the RS485
 
 Note that a viable CH340E based dongle (a chip with a dedicated direction control output) is in the [RS485-CH340E project](https://github.com/TG9541/rs485-ch340e).
 
-### FC15 not supported
+## FC15 not supported
 
 Setting multiple coils with FC15 results in a time-out. There is a non standard way for switching on all relays (using FC05 to write 1 to coil 255) but there is no obvious way for switching them off.
 
-## Available Examples
+# How-Tos and Usage Demos
 
-### Andrey Fedorov's demonstration
+## Andrey Fedorov's demonstration
 
 @anklimov [provided a useful demonstration](http://www.bizkit.ru/en/2018/12/13/7222/) of the original C0136 MODBUS RTU relay board features using QModMaster.
 
-### Vendor Examples
+## Vendor Examples
 Different vendors provide the following description for the set-up of the board:
 
 ``` 
@@ -112,4 +112,6 @@ All light
 
 The last example uses a non-standard way of switching on or off all relays. 
 
-More tests with the stock firmware are required to learn more about these "solutions" and if other FCs are supported (e.g. FC15 which should normally be used for switching multiple coils).
+More tests with the stock firmware are required to learn more about these "solutions" and if other FCs are supported (e.g. FC15 which should normally be used for switching multiple coils). 
+
+It's clear that it's more suitable to see it as a development board than as a ready-to-use product!
